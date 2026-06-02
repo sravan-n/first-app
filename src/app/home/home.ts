@@ -1,0 +1,31 @@
+import { Component, inject } from '@angular/core';
+import { HousingLocation } from '../housing-location/housing-location';
+import { HousingLocationInfo } from '../housinglocation';
+import { HousingService } from '../housing.service';
+
+@Component({
+  selector: 'app-home',
+  imports: [HousingLocation],
+  template: `
+    <section>
+      <form>
+        <input type="text" placeholder="Filter by City">
+        <button class="primary" type="button">Search</button>
+      </form>
+    </section>
+    <section class="results">
+      @for (location of housingLocationList; track location.id) {
+        <app-housing-location [housingLocation]="location" />
+      }
+    </section>
+  `,
+  styleUrls: ['./home.css'],
+})
+export class Home {
+  housingLocationList: HousingLocationInfo[] = [];
+  housingService = inject(HousingService);
+  constructor() {
+    this.housingLocationList = this.housingService.getAllHousingLocations();
+  }
+
+}
